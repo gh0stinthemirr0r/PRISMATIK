@@ -1,0 +1,21 @@
+[
+  {
+    "name": "synthetic_weekly_positions",
+    "request": {
+      "method": "GET",
+      "path": "/api/v1/commitments",
+      "query": {
+        "market_code": "067651"
+      },
+      "headers": {}
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-prismatik-fixture": "synthetic"
+      },
+      "body": "{\"market_code\":\"067651\",\"market_name\":\"Sample energy contract\",\"as_of\":\"2025-02-04\",\"published_at\":\"2025-02-07T18:00:00Z\",\"long_positions\":57,\"short_positions\":31,\"open_interest\":150}"
+    }
+  }
+]

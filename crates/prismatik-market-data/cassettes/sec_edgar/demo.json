@@ -1,0 +1,58 @@
+[
+  {
+    "name": "synthetic_submissions",
+    "request": {
+      "method": "GET",
+      "path": "/submissions/CIK0000320193.json",
+      "query": {},
+      "headers": {}
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-prismatik-fixture": "synthetic"
+      },
+      "body": "{\"cik\":320193,\"filings\":{\"recent\":{\"accessionNumber\":[\"0000320193-24-980001\",\"0000320193-24-980002\"],\"filingDate\":[\"2024-11-01\",\"2024-07-31\"],\"reportDate\":[\"2024-09-30\",\"2024-06-30\"],\"form\":[\"10-K\",\"10-Q\"],\"primaryDocument\":[\"sample-annual.htm\",\"sample-quarterly.htm\"]}}}"
+    }
+  },
+  {
+    "name": "synthetic_accounting_units",
+    "request": {
+      "method": "GET",
+      "path": "/api/xbrl/companyfacts/CIK0000320193.json",
+      "query": {},
+      "headers": {}
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-prismatik-fixture": "synthetic"
+      },
+      "body": "{\"cik\":320193,\"entityName\":\"Sample issuer\",\"facts\":{\"us-gaap\":{\"Revenues\":{\"units\":{\"USD\":[{\"start\":\"2023-10-01\",\"end\":\"2024-09-30\",\"val\":12400,\"accn\":\"0000320193-24-980001\",\"fy\":2024,\"fp\":\"FY\",\"form\":\"10-K\",\"filed\":\"2024-11-01\"}]}},\"EntityCommonStockSharesOutstanding\":{\"units\":{\"shares\":[{\"end\":\"2024-09-30\",\"val\":320,\"form\":\"10-K\",\"filed\":\"2024-11-01\"}]}}}}}"
+    }
+  },
+  {
+    "name": "synthetic_ownership_index",
+    "request": {
+      "method": "GET",
+      "path": "/cgi-bin/browse-edgar",
+      "query": {
+        "action": "getcompany",
+        "company": "AAPL",
+        "type": "4",
+        "output": "json"
+      },
+      "headers": {}
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-prismatik-fixture": "synthetic"
+      },
+      "body": "[{\"cik\":320193,\"accession_number\":\"0000320193-24-980003\",\"form\":\"4\",\"filing_date\":\"2024-12-05\",\"report_date\":\"2024-12-04\",\"primary_document\":\"sample-ownership.xml\"}]"
+    }
+  }
+]

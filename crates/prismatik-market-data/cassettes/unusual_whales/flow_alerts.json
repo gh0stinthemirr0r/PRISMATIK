@@ -1,0 +1,21 @@
+[
+  {
+    "name": "synthetic_one_call",
+    "request": {
+      "method": "GET",
+      "path": "/api/option-trades/flow-alerts",
+      "query": {
+        "ticker": "AAPL"
+      },
+      "headers": {}
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-prismatik-fixture": "synthetic"
+      },
+      "body": "{\"data\":[{\"option_symbol\":\"AAPL  250321C00045000\",\"executed_at\":\"2025-02-13T16:00:00Z\",\"size\":3,\"premium_cents\":18750,\"side\":\"ask\",\"open_interest\":17,\"volume\":29,\"opening\":true}]}"
+    }
+  }
+]

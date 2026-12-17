@@ -1,0 +1,352 @@
+[
+  {
+    "name": "synthetic_market_rows",
+    "request": {
+      "method": "GET",
+      "path": "/coins/markets",
+      "query": {
+        "vs_currency": "usd",
+        "order": "market_cap_desc",
+        "per_page": "50",
+        "page": "1",
+        "sparkline": "false",
+        "price_change_percentage": "24h"
+      },
+      "headers": {}
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-prismatik-fixture": "synthetic"
+      },
+      "body": "[{\"id\":\"bitcoin\",\"symbol\":\"btc\",\"name\":\"Bitcoin\",\"market_cap_rank\":1,\"current_price\":124.5,\"price_change_percentage_24h\":0.4032,\"total_volume\":3500,\"market_cap\":80000},{\"id\":\"ethereum\",\"symbol\":\"eth\",\"name\":\"Ethereum\",\"market_cap_rank\":2,\"current_price\":84.5,\"price_change_percentage_24h\":0.5952,\"total_volume\":2100,\"market_cap\":40000},{\"id\":\"solana\",\"symbol\":\"sol\",\"name\":\"Solana\",\"market_cap_rank\":3,\"current_price\":44.5,\"price_change_percentage_24h\":1.1364,\"total_volume\":900,\"market_cap\":20000},{\"id\":\"chainlink\",\"symbol\":\"link\",\"name\":\"Chainlink\",\"market_cap_rank\":4,\"current_price\":24.5,\"price_change_percentage_24h\":2.0833,\"total_volume\":800,\"market_cap\":12000},{\"id\":\"avalanche-2\",\"symbol\":\"avax\",\"name\":\"Avalanche\",\"market_cap_rank\":5,\"current_price\":14.5,\"price_change_percentage_24h\":3.5714,\"total_volume\":700,\"market_cap\":8000}]"
+    }
+  },
+  {
+    "name": "synthetic_summary",
+    "request": {
+      "method": "GET",
+      "path": "/global",
+      "query": {},
+      "headers": {}
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-prismatik-fixture": "synthetic"
+      },
+      "body": "{\"data\":{\"market_cap_percentage\":{\"btc\":50.0,\"eth\":25.0},\"total_market_cap\":{\"usd\":160000},\"total_volume\":{\"usd\":8000}}}"
+    }
+  },
+  {
+    "name": "synthetic_ranked_coins",
+    "request": {
+      "method": "GET",
+      "path": "/search/trending",
+      "query": {},
+      "headers": {}
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-prismatik-fixture": "synthetic"
+      },
+      "body": "{\"coins\":[{\"item\":{\"id\":\"solana\",\"symbol\":\"sol\",\"name\":\"Solana\",\"market_cap_rank\":3}},{\"item\":{\"id\":\"avalanche-2\",\"symbol\":\"avax\",\"name\":\"Avalanche\",\"market_cap_rank\":5}},{\"item\":{\"id\":\"ethereum\",\"symbol\":\"eth\",\"name\":\"Ethereum\",\"market_cap_rank\":2}}]}"
+    }
+  },
+  {
+    "name": "synthetic_bitcoin_candles",
+    "request": {
+      "method": "GET",
+      "path": "/coins/bitcoin/ohlc",
+      "query": {
+        "vs_currency": "usd",
+        "days": "30"
+      },
+      "headers": {}
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-prismatik-fixture": "synthetic"
+      },
+      "body": "[[1609459200000,120,121.25,119.25,120.75],[1609545600000,120.75,121.25,119.75,120.5],[1609632000000,120.5,122.25,119.75,121.75],[1609718400000,121.75,122.25,119.5,120.25],[1609804800000,120.25,121.25,119.5,120.75],[1609891200000,120.75,122.0,120.0,121.5],[1609977600000,121.5,122.0,120.5,121.25],[1610064000000,121.25,123.0,120.5,122.5],[1610150400000,122.5,123.0,120.25,121.0],[1610236800000,121.0,122.0,120.25,121.5],[1610323200000,121.5,122.75,120.75,122.25],[1610409600000,122.25,122.75,121.25,122.0],[1610496000000,122.0,123.75,121.25,123.25],[1610582400000,123.25,123.75,121.0,121.75],[1610668800000,121.75,122.75,121.0,122.25],[1610755200000,122.25,123.5,121.5,123.0],[1610841600000,123.0,123.5,122.0,122.75],[1610928000000,122.75,124.5,122.0,124.0],[1611014400000,124.0,124.5,121.75,122.5],[1611100800000,122.5,123.5,121.75,123.0],[1611187200000,123.0,124.25,122.25,123.75],[1611273600000,123.75,124.25,122.75,123.5],[1611360000000,123.5,125.25,122.75,124.75],[1611446400000,124.75,125.25,122.5,123.25],[1611532800000,123.25,124.25,122.5,123.75],[1611619200000,123.75,125.0,123.0,124.5],[1611705600000,124.5,125.0,123.5,124.25],[1611792000000,124.25,126.0,123.5,125.5],[1611878400000,125.5,126.0,123.25,124.0],[1611964800000,124.0,125.0,123.25,124.5]]"
+    }
+  },
+  {
+    "name": "synthetic_bitcoin_chart",
+    "request": {
+      "method": "GET",
+      "path": "/coins/bitcoin/market_chart",
+      "query": {
+        "vs_currency": "usd",
+        "days": "30"
+      },
+      "headers": {}
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-prismatik-fixture": "synthetic"
+      },
+      "body": "{\"prices\":[[1609459200000,120.75],[1609545600000,120.5],[1609632000000,121.75],[1609718400000,120.25],[1609804800000,120.75],[1609891200000,121.5],[1609977600000,121.25],[1610064000000,122.5],[1610150400000,121.0],[1610236800000,121.5],[1610323200000,122.25],[1610409600000,122.0],[1610496000000,123.25],[1610582400000,121.75],[1610668800000,122.25],[1610755200000,123.0],[1610841600000,122.75],[1610928000000,124.0],[1611014400000,122.5],[1611100800000,123.0],[1611187200000,123.75],[1611273600000,123.5],[1611360000000,124.75],[1611446400000,123.25],[1611532800000,123.75],[1611619200000,124.5],[1611705600000,124.25],[1611792000000,125.5],[1611878400000,124.0],[1611964800000,124.5]],\"market_caps\":[[1609459200000,77100],[1609545600000,77200],[1609632000000,77300],[1609718400000,77400],[1609804800000,77500],[1609891200000,77600],[1609977600000,77700],[1610064000000,77800],[1610150400000,77900],[1610236800000,78000],[1610323200000,78100],[1610409600000,78200],[1610496000000,78300],[1610582400000,78400],[1610668800000,78500],[1610755200000,78600],[1610841600000,78700],[1610928000000,78800],[1611014400000,78900],[1611100800000,79000],[1611187200000,79100],[1611273600000,79200],[1611360000000,79300],[1611446400000,79400],[1611532800000,79500],[1611619200000,79600],[1611705600000,79700],[1611792000000,79800],[1611878400000,79900],[1611964800000,80000]],\"total_volumes\":[[1609459200000,3210],[1609545600000,3220],[1609632000000,3230],[1609718400000,3240],[1609804800000,3250],[1609891200000,3260],[1609977600000,3270],[1610064000000,3280],[1610150400000,3290],[1610236800000,3300],[1610323200000,3310],[1610409600000,3320],[1610496000000,3330],[1610582400000,3340],[1610668800000,3350],[1610755200000,3360],[1610841600000,3370],[1610928000000,3380],[1611014400000,3390],[1611100800000,3400],[1611187200000,3410],[1611273600000,3420],[1611360000000,3430],[1611446400000,3440],[1611532800000,3450],[1611619200000,3460],[1611705600000,3470],[1611792000000,3480],[1611878400000,3490],[1611964800000,3500]]}"
+    }
+  },
+  {
+    "name": "synthetic_ethereum_candles",
+    "request": {
+      "method": "GET",
+      "path": "/coins/ethereum/ohlc",
+      "query": {
+        "vs_currency": "usd",
+        "days": "30"
+      },
+      "headers": {}
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-prismatik-fixture": "synthetic"
+      },
+      "body": "[[1609459200000,80,81.25,79.25,80.75],[1609545600000,80.75,81.25,79.75,80.5],[1609632000000,80.5,82.25,79.75,81.75],[1609718400000,81.75,82.25,79.5,80.25],[1609804800000,80.25,81.25,79.5,80.75],[1609891200000,80.75,82.0,80.0,81.5],[1609977600000,81.5,82.0,80.5,81.25],[1610064000000,81.25,83.0,80.5,82.5],[1610150400000,82.5,83.0,80.25,81.0],[1610236800000,81.0,82.0,80.25,81.5],[1610323200000,81.5,82.75,80.75,82.25],[1610409600000,82.25,82.75,81.25,82.0],[1610496000000,82.0,83.75,81.25,83.25],[1610582400000,83.25,83.75,81.0,81.75],[1610668800000,81.75,82.75,81.0,82.25],[1610755200000,82.25,83.5,81.5,83.0],[1610841600000,83.0,83.5,82.0,82.75],[1610928000000,82.75,84.5,82.0,84.0],[1611014400000,84.0,84.5,81.75,82.5],[1611100800000,82.5,83.5,81.75,83.0],[1611187200000,83.0,84.25,82.25,83.75],[1611273600000,83.75,84.25,82.75,83.5],[1611360000000,83.5,85.25,82.75,84.75],[1611446400000,84.75,85.25,82.5,83.25],[1611532800000,83.25,84.25,82.5,83.75],[1611619200000,83.75,85.0,83.0,84.5],[1611705600000,84.5,85.0,83.5,84.25],[1611792000000,84.25,86.0,83.5,85.5],[1611878400000,85.5,86.0,83.25,84.0],[1611964800000,84.0,85.0,83.25,84.5]]"
+    }
+  },
+  {
+    "name": "synthetic_solana_candles",
+    "request": {
+      "method": "GET",
+      "path": "/coins/solana/ohlc",
+      "query": {
+        "vs_currency": "usd",
+        "days": "30"
+      },
+      "headers": {}
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-prismatik-fixture": "synthetic"
+      },
+      "body": "[[1609459200000,40,41.25,39.25,40.75],[1609545600000,40.75,41.25,39.75,40.5],[1609632000000,40.5,42.25,39.75,41.75],[1609718400000,41.75,42.25,39.5,40.25],[1609804800000,40.25,41.25,39.5,40.75],[1609891200000,40.75,42.0,40.0,41.5],[1609977600000,41.5,42.0,40.5,41.25],[1610064000000,41.25,43.0,40.5,42.5],[1610150400000,42.5,43.0,40.25,41.0],[1610236800000,41.0,42.0,40.25,41.5],[1610323200000,41.5,42.75,40.75,42.25],[1610409600000,42.25,42.75,41.25,42.0],[1610496000000,42.0,43.75,41.25,43.25],[1610582400000,43.25,43.75,41.0,41.75],[1610668800000,41.75,42.75,41.0,42.25],[1610755200000,42.25,43.5,41.5,43.0],[1610841600000,43.0,43.5,42.0,42.75],[1610928000000,42.75,44.5,42.0,44.0],[1611014400000,44.0,44.5,41.75,42.5],[1611100800000,42.5,43.5,41.75,43.0],[1611187200000,43.0,44.25,42.25,43.75],[1611273600000,43.75,44.25,42.75,43.5],[1611360000000,43.5,45.25,42.75,44.75],[1611446400000,44.75,45.25,42.5,43.25],[1611532800000,43.25,44.25,42.5,43.75],[1611619200000,43.75,45.0,43.0,44.5],[1611705600000,44.5,45.0,43.5,44.25],[1611792000000,44.25,46.0,43.5,45.5],[1611878400000,45.5,46.0,43.25,44.0],[1611964800000,44.0,45.0,43.25,44.5]]"
+    }
+  },
+  {
+    "name": "synthetic_sample_profile",
+    "request": {
+      "method": "GET",
+      "path": "/coins/bitcoin",
+      "query": {
+        "localization": "false",
+        "tickers": "false",
+        "market_data": "false",
+        "community_data": "false",
+        "developer_data": "false"
+      },
+      "headers": {}
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-prismatik-fixture": "synthetic"
+      },
+      "body": "{\"id\":\"bitcoin\",\"symbol\":\"btc\",\"name\":\"Bitcoin\",\"market_cap_rank\":1,\"categories\":[\"Layer 1 example\",\"Sample group A\"],\"description\":{\"en\":\"A fictional example for testing the offline coin detail view.\"},\"links\":{\"homepage\":[\"https://example.invalid/coin\"]}}"
+    }
+  },
+  {
+    "name": "synthetic_groups",
+    "request": {
+      "method": "GET",
+      "path": "/coins/categories",
+      "query": {},
+      "headers": {}
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-prismatik-fixture": "synthetic"
+      },
+      "body": "[{\"id\":\"sample-0\",\"name\":\"Example group A\",\"market_cap\":15000,\"market_cap_change_24h\":-2.5,\"top_3_coins\":[\"bitcoin\",\"ethereum\",\"solana\"]},{\"id\":\"sample-1\",\"name\":\"Example group B\",\"market_cap\":10000,\"market_cap_change_24h\":0.0,\"top_3_coins\":[\"ethereum\",\"solana\",\"chainlink\"]},{\"id\":\"sample-2\",\"name\":\"Example group C\",\"market_cap\":5000,\"market_cap_change_24h\":2.5,\"top_3_coins\":[\"solana\",\"chainlink\",\"avalanche-2\"]}]"
+    }
+  },
+  {
+    "name": "synthetic_venues",
+    "request": {
+      "method": "GET",
+      "path": "/exchanges",
+      "query": {
+        "per_page": "20",
+        "page": "1"
+      },
+      "headers": {}
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-prismatik-fixture": "synthetic"
+      },
+      "body": "[{\"id\":\"test-venue-0\",\"name\":\"Sample venue A\",\"trust_score\":6,\"trade_volume_24h_btc\":10.5,\"country\":null},{\"id\":\"test-venue-1\",\"name\":\"Sample venue B\",\"trust_score\":5,\"trade_volume_24h_btc\":9.5,\"country\":null},{\"id\":\"test-venue-2\",\"name\":\"Sample venue C\",\"trust_score\":4,\"trade_volume_24h_btc\":8.5,\"country\":null}]"
+    }
+  },
+  {
+    "name": "synthetic_search_bitcoin",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "query": {
+        "query": "bitcoin"
+      },
+      "headers": {}
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-prismatik-fixture": "synthetic"
+      },
+      "body": "{\"coins\":[{\"id\":\"bitcoin\",\"symbol\":\"btc\",\"name\":\"Bitcoin\",\"market_cap_rank\":1}]}"
+    }
+  },
+  {
+    "name": "synthetic_search_btc",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "query": {
+        "query": "btc"
+      },
+      "headers": {}
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-prismatik-fixture": "synthetic"
+      },
+      "body": "{\"coins\":[{\"id\":\"bitcoin\",\"symbol\":\"btc\",\"name\":\"Bitcoin\",\"market_cap_rank\":1}]}"
+    }
+  },
+  {
+    "name": "synthetic_search_ethereum",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "query": {
+        "query": "ethereum"
+      },
+      "headers": {}
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-prismatik-fixture": "synthetic"
+      },
+      "body": "{\"coins\":[{\"id\":\"ethereum\",\"symbol\":\"eth\",\"name\":\"Ethereum\",\"market_cap_rank\":2}]}"
+    }
+  },
+  {
+    "name": "synthetic_search_eth",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "query": {
+        "query": "eth"
+      },
+      "headers": {}
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-prismatik-fixture": "synthetic"
+      },
+      "body": "{\"coins\":[{\"id\":\"ethereum\",\"symbol\":\"eth\",\"name\":\"Ethereum\",\"market_cap_rank\":2}]}"
+    }
+  },
+  {
+    "name": "synthetic_search_solana",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "query": {
+        "query": "solana"
+      },
+      "headers": {}
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-prismatik-fixture": "synthetic"
+      },
+      "body": "{\"coins\":[{\"id\":\"solana\",\"symbol\":\"sol\",\"name\":\"Solana\",\"market_cap_rank\":3}]}"
+    }
+  },
+  {
+    "name": "synthetic_search_sol",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "query": {
+        "query": "sol"
+      },
+      "headers": {}
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-prismatik-fixture": "synthetic"
+      },
+      "body": "{\"coins\":[{\"id\":\"solana\",\"symbol\":\"sol\",\"name\":\"Solana\",\"market_cap_rank\":3}]}"
+    }
+  },
+  {
+    "name": "synthetic_search_link",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "query": {
+        "query": "link"
+      },
+      "headers": {}
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-prismatik-fixture": "synthetic"
+      },
+      "body": "{\"coins\":[{\"id\":\"chainlink\",\"symbol\":\"link\",\"name\":\"Chainlink\",\"market_cap_rank\":4}]}"
+    }
+  },
+  {
+    "name": "synthetic_search_chainlink",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "query": {
+        "query": "chainlink"
+      },
+      "headers": {}
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-prismatik-fixture": "synthetic"
+      },
+      "body": "{\"coins\":[{\"id\":\"chainlink\",\"symbol\":\"link\",\"name\":\"Chainlink\",\"market_cap_rank\":4}]}"
+    }
+  }
+]

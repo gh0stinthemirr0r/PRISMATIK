@@ -1,0 +1,22 @@
+[
+  {
+    "name": "synthetic_two_vintages",
+    "request": {
+      "method": "GET",
+      "path": "/series/observations",
+      "query": {
+        "series_id": "GDP",
+        "file_type": "json"
+      },
+      "headers": {}
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-prismatik-fixture": "synthetic"
+      },
+      "body": "{\"count\":2,\"offset\":0,\"realtime_start\":\"2024-04-25\",\"realtime_end\":\"9999-12-31\",\"observations\":[{\"date\":\"2024-01-01\",\"realtime_start\":\"2024-04-25\",\"realtime_end\":\"2024-07-11\",\"value\":\"12.375\"},{\"date\":\"2024-04-01\",\"realtime_start\":\"2024-07-12\",\"realtime_end\":\"9999-12-31\",\"value\":\"14.875\"}]}"
+    }
+  }
+]

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "PRISMATIK",
+  "version": "0.1.0",
+  "identifier": "systems.mythos.prismatik",
+  "build": {
+    "beforeDevCommand": "node scripts/build-terminal.mjs --debug && pnpm dev",
+    "beforeBuildCommand": "pnpm build && node scripts/build-terminal.mjs --release",
+    "devUrl": "http://127.0.0.1:1420",
+    "frontendDist": "../build"
+  },
+  "app": {
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' ipc: http://ipc.localhost; img-src 'self' data:; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'"
+    },
+    "windows": [
+      {
+        "label": "main",
+        "title": "PRISMATIK",
+        "width": 1200,
+        "height": 800,
+        "minWidth": 960,
+        "minHeight": 640,
+        "resizable": true
+      }
+    ]
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "resources": { "target/terminal/": "terminal/" },
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/icon.ico"
+    ],
+    "publisher": "Mythos Systems",
+    "category": "Finance",
+    "shortDescription": "US equity and crypto research",
+    "longDescription": "PRISMATIK brings US equities, crypto, market intelligence and supervised paper trading into one local workspace."
+  }
+}

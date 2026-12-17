@@ -1,0 +1,48 @@
+name: Desktop preview
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: preview-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  desktop:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    env:
+      PRISMATIK_OFFLINE: "1"
+      CARGO_TERM_COLOR: never
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -I -B scripts/export_source.py --check
+      - run: python -I -B scripts/test_export_source.py
+      - run: python -I -B scripts/test_connect_alpaca.py
+      - run: python -I -B scripts/test_collect_news.py
+      - run: npm install -g pnpm@10.13.1 --ignore-scripts
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm --filter @prismatik/desktop test:unit
+      - run: pnpm tokens:contrast
+      - run: pnpm check
+      - run: pnpm build
+      - run: cargo test --locked -p prismatik-market-data --lib --test adapter_conformance
+      - run: cargo test --locked -p prismatik-application --bin market_desk --bin context_desk --bin alpaca_desk --bin paper_desk
+      - run: cargo test --locked -p prismatik-filings --test fixture_integrity
+      - run: node scripts/build-terminal.mjs --debug
+        working-directory: apps/desktop
+      - run: cargo test --locked --manifest-path apps/desktop/src-tauri/Cargo.toml --lib -- --include-ignored

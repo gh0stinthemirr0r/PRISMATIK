@@ -1,0 +1,24 @@
+[
+  {
+    "name": "synthetic_parallel_arrays",
+    "request": {
+      "method": "GET",
+      "path": "/stock/candle",
+      "query": {
+        "symbol": "AAPL",
+        "resolution": "D",
+        "from": "1721606400",
+        "to": "1721692800"
+      },
+      "headers": {}
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-prismatik-fixture": "synthetic"
+      },
+      "body": "{\"s\":\"ok\",\"t\":[1721606400,1721692800],\"o\":[41,43.75],\"h\":[44,45],\"l\":[40,41],\"c\":[43.25,41.5],\"v\":[320,640]}"
+    }
+  }
+]

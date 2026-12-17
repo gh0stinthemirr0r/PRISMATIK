@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 286" width="1440" height="286" role="img" aria-label="PRISMATIK · Market intelligence and paper trading">
+  <title>PRISMATIK</title>
+  <defs>
+    <linearGradient id="sky" x2=".96" y2=".3">
+      <stop stop-color="#041326"/><stop offset=".48" stop-color="#08162d"/><stop offset="1" stop-color="#141133"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#68d8fe" stop-opacity=".48"/><stop offset=".32" stop-color="#397bcd" stop-opacity=".25"/><stop offset="1" stop-color="#314e90" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="spark"><stop stop-color="white"/><stop offset=".12" stop-color="#83fdff"/><stop offset="1" stop-color="#19dbfe" stop-opacity="0"/></radialGradient>
+    <linearGradient id="a" x1="0" y1="1" x2=".75" y2="0"><stop stop-color="#159eea"/><stop offset=".65" stop-color="#6af6f9"/><stop offset="1" stop-color="#edffff"/></linearGradient>
+    <linearGradient id="b" x1=".1" y1="0" x2=".7" y2="1"><stop stop-color="#e5e4ff"/><stop offset=".52" stop-color="#af92ff"/><stop offset="1" stop-color="#7351ef"/></linearGradient>
+    <linearGradient id="c" x1=".18" y1=".35" x2="1" y2=".65"><stop stop-color="#72baff"/><stop offset="1" stop-color="#4f51de"/></linearGradient>
+    <linearGradient id="mask"><stop stop-color="#041326"/><stop offset=".65" stop-color="#07162c" stop-opacity=".88"/><stop offset="1" stop-color="#08162d" stop-opacity="0"/></linearGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="9"/></filter>
+    <g id="out" fill="none">
+    <path stroke="#f989bf" d="M935 139 Q1160 88 1440 -73"/>
+    <path stroke="#ffb77b" d="M935 139 Q1160 102 1440 -13"/>
+    <path stroke="#ffed98" d="M935 139 Q1160 116 1440 47"/>
+    <path stroke="#70f1c3" d="M935 139 Q1160 130 1440 107"/>
+    <path stroke="#52e8fe" d="M935 139 Q1160 144 1440 167"/>
+    <path stroke="#75a6fe" d="M935 139 Q1160 158 1440 227"/>
+    <path stroke="#bd8cff" d="M935 139 Q1160 172 1440 287"/>
+    </g>
+    <g id="in" fill="none">
+    <path stroke="#f989bf" d="M-35 1 C350 -135, 650 276, 871 141"/>
+    <path stroke="#ffb77b" d="M-35 34 C350 -127, 650 262, 871 141"/>
+    <path stroke="#ffed98" d="M-35 67 C350 -119, 650 248, 871 141"/>
+    <path stroke="#70f1c3" d="M-35 100 C350 -111, 650 234, 871 141"/>
+    <path stroke="#52e8fe" d="M-35 133 C350 -103, 650 220, 871 141"/>
+    <path stroke="#75a6fe" d="M-35 166 C350 -95, 650 206, 871 141"/>
+    <path stroke="#bd8cff" d="M-35 199 C350 -87, 650 192, 871 141"/>
+    </g>
+  </defs>
+  <rect width="1440" height="286" fill="url(#sky)"/>
+  <ellipse cx="906" cy="142" rx="430" ry="256" fill="url(#halo)"/>
+  <g stroke="#8dcaf2" fill="none" transform="translate(906 142)">
+    <circle r="115" opacity=".25" stroke-dasharray="1 6"/><circle r="136" opacity=".2"/>
+    <ellipse rx="313" ry="82" transform="rotate(-19)" opacity=".24"/>
+    <ellipse rx="274" ry="66" transform="rotate(19)" opacity=".12"/>
+    <ellipse rx="420" ry="106" transform="rotate(-19)" opacity=".23" stroke-dasharray="2 8"/>
+  </g>
+  <g filter="url(#blur)" opacity=".5" stroke-width="9"><use href="#out"/><use href="#in"/></g>
+  <g stroke-width="1.6" opacity=".95"><use href="#out"/><use href="#in"/></g>
+  <rect width="843" height="286" fill="url(#mask)"/>
+  <g transform="translate(813 55) scale(1.78)">
+    <path fill="url(#a)" d="M4 88 48 10h15L19 88Z"/><path fill="#d2feff" opacity=".55" d="M4 88 48 10h5Z"/>
+    <path fill="url(#b)" d="m65 16 36 67-17 4-28-54Z"/><path fill="#f3f0ff" opacity=".33" d="m65 16 36 67-8-5Z"/>
+    <path fill="url(#c)" d="m25 88 20-35 10 18h14l10 17Z"/><path fill="#b8daff" opacity=".5" d="m25 88 20-35 10 18Z"/>
+  </g>
+  <ellipse cx="872" cy="141" rx="86" ry="9" fill="url(#spark)"/><ellipse cx="872" cy="141" rx="6" ry="31" fill="url(#spark)"/>
+  <ellipse cx="945" cy="140" rx="46" ry="5" fill="url(#spark)"/>
+  <g font-family="Segoe UI,Arial,sans-serif">
+    <text x="70" y="89" font-size="18" letter-spacing="5" font-weight="600" fill="#79e6ef">US EQUITIES  /  CRYPTO</text>
+    <text x="64" y="172" font-weight="700" font-size="89" letter-spacing="9" fill="#edfaff">PRISMATIK</text>
+    <text x="70" y="220" font-size="27" letter-spacing="1" fill="#b2cbe7">Market intelligence and supervised paper trading</text>
+  </g>
+</svg>

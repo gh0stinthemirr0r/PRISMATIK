@@ -1,0 +1,239 @@
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-sans/700.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "@fontsource/ibm-plex-mono/600.css";
+@import "@prismatik/design-tokens/tokens.css";
+
+:root {
+  color-scheme: dark;
+  font-family: var(--font-sans);
+  background: var(--color-surface-0);
+  color: var(--color-text-primary);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+/* The top-bar button and the modal search field share a center and start size. */
+:root { --workspace-search-rest: clamp(186px, calc(100vw - 588px), 252px); }
+@media (max-width: 740px) { :root { --workspace-search-rest: clamp(98px, calc(100vw - 514px), 180px); } }
+@media (max-width: 500px) { :root { --workspace-search-rest: 34px; } }
+
+:is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
+dialog { color: var(--color-text-primary); }
+html:has(dialog[open]) { overflow: hidden; }
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--color-surface-0);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:active,
+[role="button"]:active {
+  transform: scale(0.985);
+}
+
+::selection {
+  background: var(--color-brand-primary);
+  color: var(--color-surface-solid);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.015);
+}
+
+::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background: rgba(151, 171, 199, 0.24);
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb,var(--light-ray) 36%,transparent);
+  background-clip: padding-box;
+}
+
+/* Shared treatment for all experience routes. */
+.stage .canvas:not(.motion-fade-in) {
+  width: min(100%, 1560px);
+  margin: 0 auto;
+  padding: 32px clamp(20px, 3vw, 46px) 64px !important;
+}
+
+.stage .canvas:not(.motion-fade-in) > header {
+  padding-bottom: 8px;
+}
+
+.stage .canvas:not(.motion-fade-in) h1 {
+  font-size: clamp(1.7rem, 2.6vw, 2.35rem) !important;
+  letter-spacing: -0.045em !important;
+}
+
+.stage .canvas:not(.motion-fade-in) .panel {
+  padding: 24px !important;
+  border: 1px solid var(--color-border-default) !important;
+  border-radius: var(--radius-lg) !important;
+  background:
+    radial-gradient(circle at 100% 0, rgba(0, 240, 255, 0.035), transparent 48%),
+    var(--color-surface-1) !important;
+  box-shadow: var(--shadow-panel) !important;
+  backdrop-filter: blur(var(--blur-panel)) saturate(160%);
+}
+
+.stage .canvas:not(.motion-fade-in) .metrics {
+  gap: 12px;
+  border: 0 !important;
+}
+
+.stage .canvas:not(.motion-fade-in) .metrics > article {
+  padding: 20px !important;
+  border: 1px solid var(--color-border-default) !important;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.018);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.055);
+}
+
+.stage input,
+.stage textarea,
+.stage select {
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-sm);
+  background: rgba(255,255,255,.035);
+  color: var(--color-text-primary);
+  transition:
+    border-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+.stage input:focus,
+.stage textarea:focus,
+.stage select:focus {
+  border-color: var(--color-border-focus);
+  box-shadow: 0 0 0 3px color-mix(in srgb,var(--light-ray) 8%,transparent), var(--shadow-cyan);
+}
+
+/* Active workspace navigation has the same lit edge as the rail.
+   Keep price movements, table values and state badges independent. */
+:root:not([data-glow="off"]) .stage :is(.paper-tabs a[aria-current], .instruments a[aria-current], .intervals button[aria-pressed="true"]) {
+  background:
+    var(--light-spectrum) bottom / 100% 1px no-repeat,
+    linear-gradient(calc(125deg + var(--light-bend)),
+      color-mix(in srgb,var(--light-ray) 10%,var(--color-surface-solid)),
+      color-mix(in srgb,var(--light-split) 13%,var(--color-surface-solid)));
+  color: var(--color-text-primary);
+  box-shadow: inset 0 -4px 7px -5px var(--light-ray);
+}
+
+/* Local interface preferences. Keep chart sizes, data semantics and the
+   shared header/rail geometry independent of typography and row spacing. */
+:root[data-typeface="system"] {
+  --font-sans: system-ui, sans-serif;
+  --font-display: var(--font-sans);
+  --font-mono: ui-monospace, "Cascadia Code", monospace;
+}
+:root[data-typeface="mono"] {
+  --font-sans: var(--font-mono);
+  --font-display: var(--font-mono);
+}
+
+:root[data-density="compact"] {
+  --studio-gap: 6px;
+  --studio-pad: 10px;
+  --studio-row: 6px;
+  --studio-watch: 42px;
+}
+:root[data-density="roomy"] {
+  --studio-gap: 14px;
+  --studio-pad: 19px;
+  --studio-row: 13px;
+  --studio-watch: 58px;
+}
+:root:is([data-density="compact"], [data-density="roomy"]) .stage {
+  .desk { --gap: var(--studio-gap); }
+  :is(.scanner, .scanner .layout) { gap: var(--studio-gap); }
+  :is(.arena, .lab, .monitor, .ledger) { --pad: var(--studio-pad); }
+  :is(.scanner .matrix, .arena .row, .watch .row a, td, th) { padding-block: var(--studio-row); }
+  .watch .list .row { min-height: var(--studio-watch); }
+}
+
+:root[data-glow="off"] {
+  --shadow-cyan: none;
+  --shadow-violet: none;
+  --shadow-panel: none;
+}
+:root[data-glow="off"] .stage :is(input, textarea, select):focus { box-shadow: none; }
+:root[data-glow="vivid"] {
+  --studio-glow: 0 0 18px color-mix(in srgb, var(--light-split) 30%, transparent);
+  --shadow-violet: var(--studio-glow);
+  --shadow-cyan: 0 0 20px color-mix(in srgb, var(--color-chart-secondary) 26%, transparent);
+}
+:root[data-glow="vivid"] :is(.brand svg, .trigger svg) {
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--color-brand-primary) 46%, transparent));
+}
+:root[data-glow="vivid"] :is(.stage .panel, .stage .card, .arena, .specimen):focus-within,
+:root[data-glow="vivid"] :is(.trigger, .choices button, .apply, .rail a):is([aria-pressed="true"], [aria-current="page"], [aria-expanded="true"]) {
+  box-shadow: var(--studio-glow);
+}
+
+:root[data-motion="reduce"],
+:root[data-motion="reduce"] *,
+:root[data-motion="reduce"] *::before,
+:root[data-motion="reduce"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+:root[data-motion="reduce"] :is(button, [role="button"]):active { transform: none; }

@@ -1,0 +1,76 @@
+{
+  "description": "Synthetic identifier mappings. TEST-FIG placeholders apply only to these offline tests.",
+  "mappings": [
+    {
+      "canonical_key": "apple-inc-common-stock",
+      "figi": "TEST-FIG-001",
+      "composite_figi": "TEST-FIG-002",
+      "synthetic": true,
+      "identifiers": [
+        {
+          "ticker": "AAPL",
+          "mic": "XNAS",
+          "valid_from": "1980-12-12T00:00:00Z",
+          "valid_to": null
+        }
+      ]
+    },
+    {
+      "canonical_key": "meta-platforms-class-a",
+      "figi": "TEST-FIG-003",
+      "composite_figi": "TEST-FIG-003",
+      "synthetic": true,
+      "identifiers": [
+        {
+          "ticker": "FB",
+          "mic": "XNAS",
+          "valid_from": "2012-05-18T00:00:00Z",
+          "valid_to": "2022-06-09T00:00:00Z"
+        },
+        {
+          "ticker": "META",
+          "mic": "XNAS",
+          "valid_from": "2022-06-09T00:00:00Z",
+          "valid_to": null
+        }
+      ]
+    },
+    {
+      "canonical_key": "alphabet-class-a",
+      "figi": "TEST-FIG-004",
+      "composite_figi": "TEST-FIG-004",
+      "synthetic": true,
+      "identifiers": [
+        {
+          "ticker": "GOOGL",
+          "mic": "XNAS",
+          "valid_from": "2014-04-03T00:00:00Z",
+          "valid_to": null
+        }
+      ]
+    },
+    {
+      "canonical_key": "berkshire-hathaway-class-b",
+      "figi": "TEST-FIG-007",
+      "composite_figi": "TEST-FIG-007",
+      "synthetic": true,
+      "identifiers": [
+        {
+          "ticker": "BRK.B",
+          "mic": "XNYS",
+          "valid_from": "1996-05-09T00:00:00Z",
+          "valid_to": null
+        }
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "canonical_key": "meta-platforms-class-a",
+      "effective_at": "2022-06-09T00:00:00Z",
+      "new_tickers": [{ "ticker": "META", "mic": "XNAS" }],
+      "dropped_tickers": [{ "ticker": "FB", "mic": "XNAS" }],
+      "memo": "renamed FB → META"
+    }
+  ]
+}

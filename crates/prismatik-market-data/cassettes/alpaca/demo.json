@@ -1,0 +1,21 @@
+[
+  {
+    "name": "synthetic_two_sessions",
+    "request": {
+      "method": "GET",
+      "path": "/v2/stocks/AAPL/bars",
+      "query": {
+        "timeframe": "1Day"
+      },
+      "headers": {}
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-prismatik-fixture": "synthetic"
+      },
+      "body": "{\"bars\":[{\"t\":\"2024-07-22T04:00:00Z\",\"o\":41,\"h\":44,\"l\":40,\"c\":43.25,\"v\":320,\"n\":19,\"vw\":42.5},{\"t\":\"2024-07-23T04:00:00Z\",\"o\":43.75,\"h\":45,\"l\":41,\"c\":41.5,\"v\":640,\"n\":31,\"vw\":43.0}],\"symbol\":\"AAPL\",\"next_page_token\":null}"
+    }
+  }
+]
